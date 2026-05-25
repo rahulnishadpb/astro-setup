@@ -1,0 +1,24 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export const prerender = false;
+
+
+interface Product {
+    title: string
+}
+
+const responce = await fetch('https://dummyjson.com/products');
+const json = await responce.json();
+const products: Product[] = json.products
+---
+
+<BaseLayout>
+    <div class="content">
+        {products.map((product) => {
+            return (
+                <h12>{product.title}</h12>
+            )
+        })}
+    </div>
+</BaseLayout>
